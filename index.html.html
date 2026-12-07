@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وعي الذكاء والتقنية | فهم الذكاء الاصطناعي ومخاطره</title>
+<style>
+:root{
+  --ink:#0f172a;
+  --muted:#475569;
+  --teal:#0f766e;
+  --teal-dark:#115e59;
+  --blue:#1d4ed8;
+  --line:#dbe4f0;
+  --bg:#edf4f7;
+  --white:#ffffff;
+  --soft:#f4faf9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;min-height:100%}
+button,input,a{font:inherit}
+button,a{cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
+
+.page-shell{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:24px 16px 40px;
+}
+
+.wrap{
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.topbar-controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.sound-btn{
+  background:#fff;
+  color:var(--teal-dark);
+  border:1px solid #99f6e4;
+  border-radius:30px;
+  padding:8px 16px;
+  font-size:13px;
+  font-weight:bold;
+  box-shadow:0 4px 14px rgba(15,23,42,.05);
+}
+.sound-btn.muted-state{
+  background:#fef2f2;
+  border-color:#fecaca;
+  color:#991b1b;
+}
+
+.hero{
+  background:linear-gradient(130deg,#0f172a,#0f766e 60%,#1d4ed8);
+  color:#fff;
+  border-radius:24px;
+  padding:28px 24px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 14px 34px rgba(15,23,42,.18);
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  gap:18px;
+  align-items:center;
+  text-align:right;
+}
+.eyebrow{font-size:13px;letter-spacing:.2px;opacity:.92}
+.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}
+.hero p{max-width:620px;line-height:1.9;margin:0;color:#e0f2fe}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{background:#ffffff21;border:1px solid #ffffff36;border-radius:30px;padding:7px 13px;font-size:12px}
+.hero-art{
+  background:#ffffff14;
+  border:1px solid #ffffff2e;
+  border-radius:20px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.hero-art svg{width:100%;max-width:210px;height:auto;display:block}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:16px auto;
+}
+.stat,.panel,.lesson,.video-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 6px 20px rgba(15,23,42,.04);
+}
+.stat strong{font-size:24px;display:block;margin-top:6px;color:var(--teal-dark)}
+.muted{color:var(--muted);line-height:1.85;font-size:14px}
+
+.question-title{
+  font-size:20px;
+  line-height:1.75;
+  margin:14px 0 12px;
+  color:var(--ink);
+}
+.game-question-text{
+  font-size:19px;
+  line-height:1.8;
+  margin:12px 0 10px;
+  color:var(--ink);
+  font-weight:bold;
+}
+
+nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:18px auto;
+  justify-content:center;
+}
+nav button,.btn{
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--ink);
+  padding:11px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  display:inline-block;
+}
+nav button.active,.btn.primary{
+  background:var(--teal);
+  border-color:var(--teal);
+  color:#fff;
+  font-weight:bold;
+}
+.btn.secondary{background:#f0fdfa;border-color:#99f6e4;color:var(--teal-dark)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+
+section{text-align:right}
+section[hidden]{display:none}
+.section-head{margin:20px 0 14px;text-align:center}
+.section-head h2{margin:0 0 6px;font-size:24px}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:12px;
+}
+.tile{
+  width:100%;
+  text-align:center;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:18px 16px;
+  box-shadow:0 6px 18px rgba(15,23,42,.04);
+}
+.tile:hover{border-color:#14b8a6;box-shadow:0 10px 24px rgba(15,118,110,.1)}
+.tile .emoji{font-size:30px;display:block;margin-bottom:8px}
+.tile p{margin:6px 0 0}
+
+.lesson{margin:12px 0;text-align:right}
+.lesson-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.lesson-thumb{
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  flex-shrink:0;
+}
+.lesson h3{margin:0}
+
+.videos-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.video-card{text-align:right}
+.video-banner{
+  border-radius:14px;
+  padding:16px;
+  color:#fff;
+  background:linear-gradient(125deg,#0f172a,#0f766e);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.video-banner span.play-badge{
+  background:#ffffff24;
+  border:1px solid #ffffff40;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.video-card h4{margin:0 0 6px;font-size:16px}
+.video-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.video-summary{
+  margin-top:10px;
+  background:#f0fdfa;
+  border:1px solid #99f6e4;
+  border-radius:12px;
+  padding:11px 13px;
+  font-size:13.5px;
+  line-height:1.8;
+  color:#115e59;
+}
+
+.about-box{
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  border-radius:14px;
+  padding:14px 16px;
+  margin:10px 0 16px;
+}
+.about-box h3{margin:0 0 8px;font-size:17px;color:var(--teal-dark)}
+.about-list{margin:6px 0 0;padding-right:20px;color:var(--muted);line-height:1.9;font-size:14px}
+.about-list li{margin:5px 0}
+
+.callout{
+  background:#f0fdfa;
+  border:1px solid #99f6e4;
+  border-radius:16px;
+  padding:16px;
+  line-height:1.85;
+  text-align:center;
+}
+
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:12px 0}
+.bar span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+
+.answer{
+  display:block;
+  width:100%;
+  text-align:right;
+  padding:14px 16px;
+  margin:9px 0;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:13px;
+  font-size:16px;
+  line-height:1.65;
+}
+.answer:hover:not(:disabled){border-color:#14b8a6;background:#ecfdf5}
+.answer:disabled{opacity:.78;cursor:default}
+
+.feedback{min-height:28px;font-weight:bold;font-size:16px;line-height:1.9;margin:12px 0;text-align:center}
+.good{color:#15803d}
+.bad{color:#b45309}
+.tag{display:inline-block;border-radius:20px;padding:5px 12px;background:#ccfbf1;color:var(--teal-dark);font-size:12px;font-weight:bold}
+
+.msg-card{
+  background:#f8fafc;
+  border:1px dashed #64748b;
+  border-radius:14px;
+  padding:16px;
+  margin:12px 0;
+  text-align:right;
+}
+.msg-meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.msg-body{font-size:18px;line-height:1.85;font-weight:bold;color:#0f172a}
+
+.checkrow{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+  margin:9px 0;
+  font-size:15px;
+}
+.checkrow input{width:18px;height:18px;flex-shrink:0}
+
+.site-footer{
+  margin-top:26px;
+  background:#1e2430;
+  color:#e2e8f0;
+  border-radius:22px;
+  overflow:hidden;
+  text-align:right;
+  box-shadow:0 12px 28px rgba(15,23,42,.14);
+}
+.footer-cols{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  padding:26px 24px;
+}
+.footer-col h3{
+  margin:0 0 12px;
+  font-size:16px;
+  color:#ffffff;
+  border-bottom:2px solid #14b8a6;
+  display:inline-block;
+  padding-bottom:5px;
+}
+.contact-line{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:13.5px;
+  line-height:1.8;
+  color:#cbd5e1;
+  margin:10px 0;
+}
+.contact-line a{
+  color:#5eead4;
+  text-decoration:none;
+  direction:ltr;
+  display:inline-block;
+}
+.contact-line a:hover{text-decoration:underline}
+.quick-links{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.quick-links li{margin:7px 0;font-size:13.5px}
+.quick-links a{
+  color:#cbd5e1;
+  text-decoration:none;
+}
+.quick-links a:hover{color:#ffffff;text-decoration:underline}
+.footer-note{
+  font-size:13px;
+  line-height:1.85;
+  color:#cbd5e1;
+  margin:0;
+}
+.footer-bottom{
+  background:#151922;
+  color:#94a3b8;
+  font-size:12px;
+  line-height:1.8;
+  text-align:center;
+  padding:13px 16px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+
+@media(max-width:780px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .pills{justify-content:center}
+  .videos-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .footer-cols{grid-template-columns:1fr;padding:20px 18px}
+}
+@media(max-width:680px){
+  .page-shell{padding:12px 10px 30px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:span 2}
+  .grid,.games-grid{grid-template-columns:1fr}
+  .hero{padding:22px 16px}
+  .question-title{font-size:18px}
+  .game-question-text{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<div class="page-shell">
+<main class="wrap">
+  <div class="topbar-controls">
+    <button class="sound-btn" id="toggleSound" type="button">🔊 المؤثرات الصوتية: تعمل</button>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">منصة توعوية تفاعلية • الذكاء الاصطناعي ومخاطر التكنولوجيا</div>
+        <h1>وعي الذكاء والتقنية 🤖</h1>
+        <p>تعلّم كيف يعمل الذكاء الاصطناعي، واكتشف أخطاءه والتزييف العميق ومخاطر الخصوصية والاعتماد المفرط على التكنولوجيا عبر دروس وفيديوهات و7 ألعاب ذكية.</p>
+        <div class="pills">
+          <span class="pill">🤖 الذكاء الاصطناعي</span>
+          <span class="pill">🎭 التزييف والمخاطر</span>
+          <span class="pill">🎮 7 ألعاب تفاعلية</span>
+          <span class="pill">🔊 مؤثرات صوتية</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="184" height="164" rx="28" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+          <rect x="62" y="54" width="96" height="84" rx="20" fill="#14b8a6" fill-opacity="0.35" stroke="#ccfbf1" stroke-width="3"/>
+          <circle cx="92" cy="94" r="10" fill="#ffffff"/>
+          <circle cx="128" cy="94" r="10" fill="#ffffff"/>
+          <path d="M88 116C95 123 125 123 132 116" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line x1="110" y1="30" x2="110" y2="54" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="26" r="6" fill="#5eead4"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><span class="muted">⭐ مجموع النقاط</span><strong id="score">0</strong></div>
+    <div class="stat"><span class="muted">🏅 مستواك</span><strong id="rank">مستكشف تقني</strong></div>
+    <div class="stat"><span class="muted">✅ إجابات صحيحة</span><strong id="correctTotal">0</strong></div>
+  </div>
+
+  <nav aria-label="القائمة الرئيسية">
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="learn">دروس وفيديوهات</button>
+    <button data-tab="quiz">اختبر نفسك</button>
+    <button data-tab="games">الألعاب (7)</button>
+    <button data-tab="check">عادات ذكية</button>
+    <button data-tab="about">عن المشروع</button>
+  </nav>
+
+  <section id="home">
+    <div class="section-head">
+      <h2>أهلاً بك في عالم التكنولوجيا الواعية! 🚀</h2>
+      <p class="muted">استخدم الذكاء الاصطناعي بذكاء، وتعرّف على مخاطره لتحمي نفسك ومعلوماتك.</p>
+    </div>
+    <div class="grid">
+      <button class="tile" data-go="learn"><span class="emoji">📖</span><b>دروس وفيديوهات التقنية</b><p class="muted">تعرّف على الهلوسات، التزييف العميق، الخصوصية، والتوازن الرقمي.</p></button>
+      <button class="tile" data-go="quiz"><span class="emoji">🧠</span><b>اختبر وعيك التقني</b><p class="muted">أسئلة متجددة لاختبار فهمك لمخاطر الذكاء الاصطناعي والتكنولوجيا.</p></button>
+      <button class="tile" data-go="games"><span class="emoji">🎮</span><b>ساحة الألعاب (7 ألعاب)</b><p class="muted">تحديات ممتعة لكشف التزييف والأخطاء وحماية بياناتك.</p></button>
+      <button class="tile" data-go="check"><span class="emoji">✅</span><b>قائمة العادات الذكية</b><p class="muted">قيّم تعاملك اليومي مع أدوات الذكاء الاصطناعي والشاشات.</p></button>
+    </div>
+    <div class="callout" style="margin-top:14px">
+      <b>💡 قاعدة اليوم الذكية</b><br>
+      الذكاء الاصطناعي أداة مساعدة قوية، لكن عقلك ومصدر المعلومة هما الحكم الأخير قبل أن تصدّق أو تنشر.
+    </div>
+  </section>
+
+  <section id="learn" hidden>
+    <div class="section-head">
+      <h2>📖 مكتبة الذكاء الاصطناعي ومخاطر التكنولوجيا</h2>
+      <p class="muted">مفاهيم واضحة ومصورة تساعدك على استخدام التكنولوجيا بأمان ووعي.</p>
+    </div>
+
+    <article class="lesson">
+      <div class="lesson-top">
+        <div class="lesson-thumb" style="background:#ccfbf1;color:#115e59">🤖</div>
+        <h3>1. أخطاء الذكاء الاصطناعي (الهلوسات)</h3>
+      </div>
+      <p class="muted">أحياناً يؤلف نموذج الذكاء الاصطناعي معلومة أو رقماً أو مصدراً يبدو واثقاً ولكنه غير صحيح. لا تعتمد على إجابته وحدها في الدراسة أو الأخبار دون تحقق.</p>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-top">
+        <div class="lesson-thumb" style="background:#fef3c7;color:#92400e">🎭</div>
+        <h3>2. التزييف العميق والصور والصوت المزيف</h3>
+      </div>
+      <p class="muted">يمكن للتقنيات الحديثة تركيب صور أو مقاطع أو أصوات تبدو واقعية لشخصيات أو أحداث لم تقع. تحقق من المصدر الرسمي ولا تنخدع بالمظاهر السريعة.</p>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-top">
+        <div class="lesson-thumb" style="background:#fee2e2;color:#991b1b">🔒</div>
+        <h3>3. خصوصية البيانات في الأدوات الذكية</h3>
+      </div>
+      <p class="muted">أي نص أو صورة أو ملف تكتبه في أداة ذكاء اصطناعي قد يُخزَّن أو يُستخدم لتحسين الأنظمة. لا تكتب كلمات المرور أو أرقام الهوية أو بياناتك الخاصة.</p>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-top">
+        <div class="lesson-thumb" style="background:#e0e7ff;color:#1e40af">🧩</div>
+        <h3>4. الاعتماد الزائد والتفكير النقدي</h3>
+      </div>
+      <p class="muted">استعن بالذكاء الاصطناعي ليشرح لك أو يقترح أفكاراً، لكن لا تجعله يفكر بدلاً منك في كل شيء حتى تبقى مهاراتك في الفهم والكتابة والحل قوية.</p>
+    </article>
+
+    <article class="lesson">
+      <div class="lesson-top">
+        <div class="lesson-thumb" style="background:#f3e8ff;color:#6b21a8">⚖️</div>
+        <h3>5. الخوارزميات ووقت الشاشة وحقوق الملكية</h3>
+      </div>
+      <p class="muted">خوارزميات التوصية تزيد وقت المشاهدة وقد تحصر اهتماماتك في زاوية واحدة، كما يجب احترام حقوق الملكية والإفصاح عن استخدام الذكاء الاصطناعي عند الحاجة.</p>
+    </article>
+
+    <div class="section-head" style="margin-top:26px">
+      <h2>🎬 فيديوهات توعوية عن الذكاء الاصطناعي ومخاطره</h2>
+      <p class="muted">افتح الفيديوهات على يوتيوب أو اعرض الملخص السريع لكل موضوع.</p>
+    </div>
+
+    <div class="videos-grid">
+      <div class="video-card">
+        <div class="video-banner">
+          <div><strong>الذكاء الاصطناعي للطلاب</strong></div>
+          <span class="play-badge">▶ فيديو توعوي</span>
+        </div>
+        <h4>كيف نستفيد منه دون أن يخطئ بنا؟</h4>
+        <p class="muted">تعرّف على فوائد الذكاء الاصطناعي وكيف تتحقق من دقة إجاباته.</p>
+        <div class="video-actions">
+          <a class="btn primary sm" href="https://www.youtube.com/results?search_query=%D9%85%D8%AE%D8%A7%D8%B7%D8%B1+%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1+%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A+%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84" target="_blank" rel="noopener noreferrer">فتح على يوتيوب</a>
+          <button class="btn secondary sm" type="button" data-vsummary="الأداة الذكية تساعدك على الفهم والبحث، لكن راجع الحقائق والأرقام من مصادر موثوقة دائماً.">ملخص سريع</button>
+        </div>
+        <div class="video-summary" hidden></div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-banner" style="background:linear-gradient(125deg,#7c2d12,#ea580c)">
+          <div><strong>التزييف العميق والصور المزيفة</strong></div>
+          <span class="play-badge">▶ فيديو توعوي</span>
+        </div>
+        <h4>كيف نميّز بين الحقيقي والمزيّف؟</h4>
+        <p class="muted">مخاطر الصور والمقاطع والأصوات المولّدة بالذكاء الاصطناعي.</p>
+        <div class="video-actions">
+          <a class="btn primary sm" href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%81+%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82+%D9%88%D9%85%D8%AE%D8%A7%D8%B7%D8%B1+%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7" target="_blank" rel="noopener noreferrer">فتح على يوتيوب</a>
+          <button class="btn secondary sm" type="button" data-vsummary="التزييف العميق قد يختلق مشاهد أو أصواتاً غير حقيقية؛ تحقق من الجهات الرسمية قبل تصديق أو نشر أي مقطع.">ملخص سريع</button>
+        </div>
+        <div class="video-summary" hidden></div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-banner" style="background:linear-gradient(125deg,#1e3a8a,#2563eb)">
+          <div><strong>الخصوصية وأمان البيانات</strong></div>
+          <span class="play-badge">▶ فيديو توعوي</span>
+        </div>
+        <h4>ما الذي يجب إخفاؤه عن الأدوات الذكية؟</h4>
+        <p class="muted">حماية المعلومات الشخصية وحساباتك أثناء استخدام التطبيقات الذكية.</p>
+        <div class="video-actions">
+          <a class="btn primary sm" href="https://www.youtube.com/results?search_query=%D8%AD%D9%85%D8%A7%D9%8A%D8%A9+%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9+%D9%81%D9%8A+%D8%B9%D8%B5%D8%B1+%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1+%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" target="_blank" rel="noopener noreferrer">فتح على يوتيوب</a>
+          <button class="btn secondary sm" type="button" data-vsummary="لا تشارك عنوانك أو رقم هاتفك أو كلمات مرورك أو بياناتك الحساسة في المحادثات الذكية.">ملخص سريع</button>
+        </div>
+        <div class="video-summary" hidden></div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-banner" style="background:linear-gradient(125deg,#4c1d95,#7c3aed)">
+          <div><strong>التوازن الرقمي والإبداع</strong></div>
+          <span class="play-badge">▶ فيديو توعوي</span>
+        </div>
+        <h4>كيف نحافظ على إبداعنا ووقتنا؟</h4>
+        <p class="muted">تنظيم وقت الشاشة والحفاظ على التفكير المستقل والأمانة العلمية.</p>
+        <div class="video-actions">
+          <a class="btn primary sm" href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B2%D9%86+%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A+%D9%88%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1+%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A" target="_blank" rel="noopener noreferrer">فتح على يوتيوب</a>
+          <button class="btn secondary sm" type="button" data-vsummary="وازن بين الشاشات والحياة اليومية، واذكر استخدامك لأدوات الذكاء الاصطناعي بوضوح وأمانة.">ملخص سريع</button>
+        </div>
+        <div class="video-summary" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="section-head">
+      <h2>🧠 اختبر وعيك التقني</h2>
+      <p class="muted">أسئلة عشوائية لا تتكرر حتى نهاية الجولة.</p>
+    </div>
+    <div class="panel">
+      <div class="row"><span class="tag" id="quizCount">السؤال 1</span><span class="muted" id="quizProgressText">0 إجابة صحيحة</span></div>
+      <div class="bar"><span id="quizBar"></span></div>
+      <h3 class="question-title" id="quizQuestion">اضغط ابدأ الاختبار لبدء التحدي.</h3>
+      <div id="quizAnswers"></div>
+      <p class="feedback" id="quizFeedback" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn primary" id="quizStart">ابدأ الاختبار</button>
+        <button class="btn secondary" id="quizNext" hidden>السؤال التالي</button>
+        <button class="btn" id="quizFinish" hidden>عرض النتيجة</button>
+      </div>
+      <div id="quizResult" hidden class="callout" style="margin-top:14px" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="games" hidden>
+    <div class="section-head">
+      <h2>🎮 ساحة ألعاب الذكاء ومخاطر التكنولوجيا (7 ألعاب)</h2>
+      <p class="muted">اختر أي لعبة من السبعة. كل إجابة صحيحة تمنحك 10 نقاط.</p>
+    </div>
+
+    <div class="games-grid">
+      <button class="tile" id="startHallucination"><span class="emoji">🤖</span><b>1. ذكي ولا بيخرف؟</b><p class="muted">اكتشف متى يخطئ الذكاء الاصطناعي ومتى نتحقق.</p></button>
+      <button class="tile" id="startDeepfake"><span class="emoji">🎭</span><b>2. حقيقي ولا تزييف عميق؟</b><p class="muted">ميّز بين المحتوى الموثوق والتزييف والصور المزيفة.</p></button>
+      <button class="tile" id="startAiTf"><span class="emoji">⚡</span><b>3. صح أم خطأ؟</b><p class="muted">6 تحديات سريعة عن الذكاء الاصطناعي والتقنية.</p></button>
+      <button class="tile" id="startAiPrivacy"><span class="emoji">🔒</span><b>4. ماذا تكتب للأداة الذكية؟</b><p class="muted">حدّد ما يمكن كتابته وما يجب إخفاؤه عن الأدوات الذكية.</p></button>
+      <button class="tile" id="startBalance"><span class="emoji">⚖️</span><b>5. ميزان الاستخدام الذكي</b><p class="muted">تجنّب الاعتماد الأعمى وحافظ على تفكيرك ووقتك.</p></button>
+      <button class="tile" id="startEthics"><span class="emoji">🎨</span><b>6. حقوق الإبداع والإفصاح</b><p class="muted">تصرف بمسؤولية وأمانة عند استخدام أدوات الذكاء الاصطناعي.</p></button>
+      <button class="tile" id="startTechSituations"><span class="emoji">🚨</span><b>7. مواقف تقنية صعبة</b><p class="muted">ماذا تفعل عند مواجهة ضغط أو انتحال أو روابط خادعة؟</p></button>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div class="row">
+        <h3 id="gameTitle">اختر لعبة من الأعلى للبدء</h3>
+        <span class="tag" id="gameCount">جاهز</span>
+      </div>
+      <p class="game-question-text" id="gamePrompt">ستظهر هنا أسئلة أو تحديات اللعبة فور اختيارها.</p>
+      <div id="gameCardBox"></div>
+      <div id="gameChoices"></div>
+      <p class="feedback" id="gameFeedback" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn primary" id="gameNext" hidden>السؤال التالي</button>
+        <button class="btn secondary" id="gameAgain" hidden>العب مرة أخرى</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="check" hidden>
+    <div class="section-head">
+      <h2>✅ قائمة العادات التقنية الذكية</h2>
+      <p class="muted">ضع علامة أمام العادات التي تحرص عليها عند استخدام التكنولوجيا والذكاء الاصطناعي.</p>
+    </div>
+    <div id="checkItems">
+      <label class="checkrow"><input type="checkbox"> أتحقق من صحة إجابات الذكاء الاصطناعي قبل اعتمادها.</label>
+      <label class="checkrow"><input type="checkbox"> لا أشارك بياناتي السرية أو كلمات المرور مع أي أداة ذكية.</label>
+      <label class="checkrow"><input type="checkbox"> أتحقق من مصدر الصور والمقاطع قبل تصديقها أو نشرها.</label>
+      <label class="checkrow"><input type="checkbox"> أفكر وأحاول بنفسي ولا أعتمد على الذكاء الاصطناعي اعتماداً أعمى.</label>
+      <label class="checkrow"><input type="checkbox"> ألتزم بالأمانة وأفصح عن استخدام أدوات الذكاء الاصطناعي عند الحاجة.</label>
+      <label class="checkrow"><input type="checkbox"> أوازن بين وقت استخدام الأجهزة والأنشطة الواقعية والنوم.</label>
+    </div>
+    <div class="callout" style="margin-top:14px">
+      <b id="checkResult">أنجزت 0 من 6 عادات.</b>
+      <p class="muted" id="checkAdvice">ابدأ بتحديد العادات التي تطبقها لتقوية وعيك التقني.</p>
+    </div>
+  </section>
+
+  <section id="about" hidden>
+    <div class="section-head"><h2>ℹ️ عن مشروع وعي الذكاء والتقنية</h2></div>
+    <div class="panel">
+      <div class="about-box">
+        <h3>1. فكرة المشروع والمشكلة التي يعالجها</h3>
+        <p class="muted" style="margin:0">مشروع مستقل يهدف إلى توعية الطلاب والمبتدئين بالذكاء الاصطناعي ومخاطر التكنولوجيا، مثل أخطاء الذكاء الاصطناعي (الهلوسات)، والتزييف العميق، وتسريب البيانات الشخصية، والاعتماد المفرط على التكنولوجيا، وإفراط وقت الشاشة.</p>
+      </div>
+
+      <div class="about-box">
+        <h3>2. المقارنة بالأعمال السابقة وما يميز هذا المشروع</h3>
+        <ul class="about-list">
+          <li><strong>الأعمال التقليدية:</strong> غالباً ما تقدم شرحاً نظرياً أو اختبارات تقليدية دون محاكاة عملية لمخاطر الذكاء الاصطناعي أو تفاعل فوري.</li>
+          <li><strong>ما يميز «وعي الذكاء والتقنية»:</strong> يجمع بين الدروس المصورة وملخصات الفيديوهات و<strong>7 ألعاب تفاعلية</strong> مخصصة للذكاء الاصطناعي ومخاطر التقنية، مع خلط عشوائي للأسئلة ومؤثرات صوتية مدمجة قابلة للكتم، وتشغيل مباشر في المتصفح.</li>
+        </ul>
+      </div>
+
+      <div class="about-box">
+        <h3>3. الفئة المستهدفة وآلية العمل</h3>
+        <ul class="about-list">
+          <li><strong>الفئة المستهدفة:</strong> الطلاب والنشء ومستخدمو التكنولوجيا الجدد، وكذلك المعلمون والمشرفون كأداة تعليمية وتوعوية.</li>
+          <li><strong>آلية العمل:</strong> يستعرض المستخدم الدروس والفيديوهات، ثم يخوض الاختبار أو الألعاب السبعة ويتابع نقاطه ومستواه فوراً، ويراجع عاداته التقنية في قائمة الفحص.</li>
+        </ul>
+      </div>
+
+      <div class="about-box">
+        <h3>4. الأدوات مفتوحة المصدر، الإفصاح عن الذكاء الاصطناعي، والملكية الفكرية</h3>
+        <ul class="about-list">
+          <li><strong>الأدوات والتقنيات:</strong> مبني بتقنيات ويب مفتوحة ومعيارية: <code>HTML5</code>، <code>CSS3</code>، <code>JavaScript</code>، <code>SVG</code>، و<code>Web Audio API</code>، ويعمل محلياً في المتصفح دون الحاجة لقاعدة بيانات خارجية في هذه النسخة.</li>
+          <li><strong>الإفصاح عن الذكاء الاصطناعي ودور المتسابق:</strong> تمت الاستعانة بأدوات الذكاء الاصطناعي في تطوير وتنظيم الكود والواجهة، مع التزام المتسابق بالمراجعة والتخصيص والتجربة وتوضيح دوره الفعلي في العرض.</li>
+          <li><strong>حقوق الملكية الفكرية والمصادر:</strong> المحتوى والأسئلة والرسوم التوضيحية المدمجة مصممة للمشروع، والروابط الخارجية توجه لنتائج بحث عامة على يوتيوب لأغراض التوعية مع احترام حقوق أصحاب المحتوى.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <div class="contact-line">
+          <span>📍</span>
+          <span>شارع 6 السيوف، شارع 6 أمام شركة سباهي</span>
+        </div>
+        <div class="contact-line">
+          <span>📞</span>
+          <a href="tel:01205447038">01205447038</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>روابط سريعة (الأمان مسؤولية)</h3>
+        <ul class="quick-links">
+          <li><a href="https://www.youtube.com/results?search_query=%D9%85%D8%AE%D8%A7%D8%B7%D8%B1+%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1+%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A+%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84" target="_blank" rel="noopener noreferrer">▶ مخاطر الذكاء الاصطناعي (يوتيوب)</a></li>
+          <li><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AA%D8%B2%D9%8A%D9%8A%D9%81+%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%82+%D9%88%D9%85%D8%AE%D8%A7%D8%B7%D8%B1+%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7" target="_blank" rel="noopener noreferrer">▶ التزييف العميق ومخاطر التقنية (يوتيوب)</a></li>
+          <li><a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86+%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9" target="_blank" rel="noopener noreferrer">▶ الأمان مسؤولية (يوتيوب)</a></li>
+          <li><a href="#learn" data-tab="learn">📖 دروس وفيديوهات التقنية</a></li>
+          <li><a href="#games" data-tab="games">🎮 ساحة الألعاب (7 ألعاب)</a></li>
+          <li><a href="#check" data-tab="check">✅ قائمة العادات الذكية</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>وعي الذكاء والتقنية 🤖</h3>
+        <p class="footer-note">
+          منصة تعليمية تفاعلية لرفع الوعي بالذكاء الاصطناعي ومخاطر التكنولوجيا وحماية البيانات.
+        </p>
+        <p class="footer-note" style="margin-top:8px;color:#94a3b8;font-size:12px">
+          تنبيه: لا تدخل بياناتك الحقيقية أو كلمات مرورك في هذا النموذج التجريبي.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      وعي الذكاء والتقنية • الأمان مسؤولية • جميع الحقوق محفوظة © 2026
+    </div>
+  </footer>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let score=0,correctTotal=0,soundEnabled=true,audioCtx=null;
+
+function playTone(type){
+  if(!soundEnabled)return;
+  try{
+    if(!audioCtx){
+      const Ctx=window.AudioContext||window.webkitAudioContext;
+      if(Ctx)audioCtx=new Ctx();
+    }
+    if(!audioCtx)return;
+    if(audioCtx.state==='suspended')audioCtx.resume();
+
+    const now=audioCtx.currentTime;
+    const notes=type==='good'
+      ? [{f:523.25,t:0,d:.12},{f:659.25,t:.11,d:.16}]
+      : type==='win'
+      ? [{f:523.25,t:0,d:.11},{f:659.25,t:.11,d:.11},{f:783.99,t:.22,d:.22}]
+      : [{f:260,t:0,d:.18},{f:210,t:.15,d:.2}];
+
+    notes.forEach(n=>{
+      const osc=audioCtx.createOscillator();
+      const gain=audioCtx.createGain();
+      osc.type=type==='bad'?'triangle':'sine';
+      osc.frequency.setValueAtTime(n.f,now+n.t);
+      gain.gain.setValueAtTime(0.08,now+n.t);
+      gain.gain.exponentialRampToValueAtTime(0.001,now+n.t+n.d);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now+n.t);
+      osc.stop(now+n.t+n.d+0.02);
+    });
+  }catch(_e){}
+}
+
+$('toggleSound').onclick=()=>{
+  soundEnabled=!soundEnabled;
+  const btn=$('toggleSound');
+  btn.textContent=soundEnabled?'🔊 المؤثرات الصوتية: تعمل':'🔇 المؤثرات الصوتية: مكتومة';
+  btn.classList.toggle('muted-state',!soundEnabled);
+  if(soundEnabled)playTone('good');
+};
+
+document.querySelectorAll('[data-vsummary]').forEach(btn=>{
+  btn.onclick=()=>{
+    const box=btn.closest('.video-card').querySelector('.video-summary');
+    box.hidden=!box.hidden;
+    if(!box.hidden){
+      box.textContent='💡 '+btn.dataset.vsummary;
+      playTone('good');
+    }
+  };
+});
+
+function stats(){
+  $('score').textContent=score;
+  $('correctTotal').textContent=correctTotal;
+  $('rank').textContent=score>=150?'خبير الوعي التقني':score>=100?'محلل ذكي':score>=50?'حارس التقنية':score>=20?'متعلم متيقظ':'مستكشف تقني';
+}
+
+function tab(n){
+  ['home','learn','quiz','games','check','about'].forEach(x=>$(x).hidden=x!==n);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===n));
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=(e)=>{
+  if(b.tagName==='A' && b.dataset.tab){e.preventDefault();}
+  tab(b.dataset.tab);
+});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* بنك الأسئلة الرئيسي عن الذكاء الاصطناعي ومخاطر التكنولوجيا */
+const quizBank=[
+  {q:'إذا أعطاك الذكاء الاصطناعي معلومة أو رقماً في بحث مدرسي، ما التصرف السليم؟',a:['أنسخها فوراً دون مراجعة','أتحقق منها من مصادر موثوقة قبل اعتمادها','أعتبرها صحيحة 100% دائماً'],c:1,e:'الذكاء الاصطناعي قد يخطئ أو يخلط المعلومات، لذلك التحقق ضروري.'},
+  {q:'ما المقصود بـ «التزييف العميق» (Deepfake)؟',a:['تحديث نظام التشغيل','إنشاء صور أو مقاطع أو أصوات مزيفة تبدو واقعية','زيادة مساحة التخزين'],c:1,e:'التزييف العميق يستخدم تقنيات متقدمة لتزييف الصور أو الصوت أو الفيديو.'},
+  {q:'هل من الآمن كتابة كلمة المرور أو رقم الهوية داخل أداة ذكاء اصطناعي؟',a:['نعم دائماً','لا، لا تشارك بياناتك السرية أو الشخصية في الأدوات الذكية'],c:1,e:'البيانات الحساسة يجب حمايتها وعدم إدخالها في أدوات المحادثة.'},
+  {q:'ما خطر الاعتماد الكلي على الذكاء الاصطناعي في حل كل الواجبات؟',a:['إضعاف التفكير المستقل ومهارات الفهم لدى الطالب','تعطيل لوحة المفاتيح','مسح الملفات'],c:0,e:'الذكاء الاصطناعي أداة مساعدة وليس بديلاً عن تفكيرك وتعلمك.'},
+  {q:'شاهدت مقطعاً غريباً جداً لشخصية مشهورة يقول كلاماً خطيراً بلا مصدر رسمي. ماذا تفعل؟',a:['أنشره فوراً','أتحقق من المصادر الموثوقة ولا أشارك شائعة محتملة','أصدقه لأنه فيديو'],c:1,e:'المقاطع المزيفة قد تنتشر بسرعة؛ التحقق قبل النشر يحمي الجميع.'},
+  {q:'قدّمت مشروعاً أو واجباً استعنت فيه بأداة ذكاء اصطناعي. ما السلوك الصحيح؟',a:['أدّعي أنه من جهدي وحدي دون إفصاح','ألتزم بالأمانة وأفصح عن استخدام الأداة حسب التعليمات','أخفي اسم الأداة'],c:1,e:'الأمانة العلمية والإفصاح عند استخدام الذكاء الاصطناعي يعززان الثقة والنزاهة.'},
+  {q:'ما أثر الإفراط في مشاهدة المقاطع القصيرة الموصى بها من الخوارزميات؟',a:['إضاعة الوقت وتشتيت الانتباه وقلة النوم','تحسين النوم تلقائياً','حماية البطارية'],c:0,e:'الموازنة بين الشاشات والنوم والدراسة والرياضة تحافظ على صحتك وتركيزك.'},
+  {q:'لماذا قد يقدّم نموذج ذكاء اصطناعي مصدراً أو كتاباً غير موجود فعلاً؟',a:['لأنه يتنبأ بالكلمات بناءً على أنماط ولا يتحقق تلقائياً من الحقيقة','لأنه يعطل الإنترنت','لأنه يختبر ذاكرتك'],c:0,e:'نماذج اللغة تتنبأ بالنص وقد تختلق تفاصيل غير دقيقة أحياناً.'}
+];
+
+let quizPool=[],quizNum=0,quizLocked=false,quizCorrect=0,quizCurrent=null;
+
+function startQuiz(){
+  quizPool=shuffle([...quizBank]);
+  quizNum=0;quizCorrect=0;
+  $('quizResult').hidden=true;
+  $('quizStart').hidden=true;
+  showQuizQuestion();
+  tab('quiz');
+}
+
+function showQuizQuestion(){
+  quizCurrent=quizPool[quizNum];
+  quizLocked=false;
+  $('quizCount').textContent=`السؤال ${quizNum+1} من ${quizPool.length}`;
+  $('quizProgressText').textContent=`${quizCorrect} إجابة صحيحة`;
+  $('quizBar').style.width=(quizNum/quizPool.length*100)+'%';
+  $('quizQuestion').textContent=quizCurrent.q;
+  $('quizAnswers').innerHTML='';
+  $('quizFeedback').textContent='';
+  $('quizNext').hidden=true;
+  $('quizFinish').hidden=true;
+  quizCurrent.a.forEach((a,i)=>{
+    let b=document.createElement('button');
+    b.className='answer';
+    b.textContent=a;
+    b.onclick=()=>answerQuiz(i);
+    $('quizAnswers').appendChild(b);
+  });
+}
+
+function answerQuiz(i){
+  if(quizLocked)return;
+  quizLocked=true;
+  let ok=i===quizCurrent.c;
+  if(ok){
+    score+=10;correctTotal++;quizCorrect++;stats();
+    playTone('good');
+    $('quizFeedback').className='feedback good';
+    $('quizFeedback').textContent='✅ إجابة صحيحة! '+quizCurrent.e;
+  }else{
+    playTone('bad');
+    $('quizFeedback').className='feedback bad';
+    $('quizFeedback').textContent='❌ ليست الإجابة الصحيحة. '+quizCurrent.e;
+  }
+  $('quizProgressText').textContent=`${quizCorrect} إجابة صحيحة`;
+  $('quizBar').style.width=((quizNum+1)/quizPool.length*100)+'%';
+  [...$('quizAnswers').children].forEach(b=>b.disabled=true);
+  if(quizNum<quizPool.length-1){$('quizNext').hidden=false;}
+  else{$('quizFinish').hidden=false;}
+}
+
+function nextQuiz(){quizNum++;showQuizQuestion();}
+
+function finishQuiz(){
+  playTone('win');
+  let pct=Math.round(quizCorrect/quizPool.length*100);
+  let msg=pct===100?'رائع جداً! وعيك التقني ممتاز!':pct>=70?'أداء رائع! واصل التعلم والتحقق.':pct>=40?'بداية جيدة! راجع الدروس وحاول مرة أخرى.':'لا بأس! اقرأ الدروس والفيديوهات ثم جرّب مرة أخرى.';
+  $('quizQuestion').textContent='انتهى الاختبار 🎉';
+  $('quizAnswers').innerHTML='';
+  $('quizFeedback').textContent='';
+  $('quizNext').hidden=true;
+  $('quizFinish').hidden=true;
+  $('quizBar').style.width='100%';
+  $('quizResult').hidden=false;
+  $('quizResult').innerHTML=`<h3>نتيجتك النهائية</h3><p style="font-size:28px;font-weight:bold;margin:8px 0">${quizCorrect} / ${quizPool.length}</p><p>${pct}% إجابات صحيحة</p><b>${msg}</b><p class="muted">مجموع نقاطك الكلي: ${score} نقطة.</p><button class="btn primary" id="quizAgain">اختبار جديد</button>`;
+  $('quizAgain').onclick=startQuiz;
+}
+
+$('quizStart').onclick=startQuiz;
+$('quizNext').onclick=nextQuiz;
+$('quizFinish').onclick=finishQuiz;
+
+/* الألعاب السبع الخاصة بالذكاء الاصطناعي ومخاطر التكنولوجيا */
+const hallucinationQs=[
+  {q:'أعطاك نموذج ذكاء اصطناعي تاريخاً غريباً لحدث وذكر مرجعاً غير معروف. ماذا تفعل؟',a:['أتحقق من التاريخ والمرجع في مصدر علمي أو رسمي','أكتبه في البحث فوراً دون تحقق'],c:0,e:'الذكاء الاصطناعي قد يخطئ في التواريخ أو المراجع؛ التحقق يحمي بحثك.'},
+  {q:'طلب منك أداة ذكاء اصطناعي شرح درس صعب بأمثلة مبسطة. كيف تستفيد بأمان؟',a:['أفهم الفكرة وأراجعها مع كتابي ومعلّمي','أحفظ النص دون فهم حتى لو كان فيه خطأ'],c:0,e:'استخدام الأداة لفهم الفكرة مع المراجعة هو الاستخدام الذكي.'},
+  {q:'ظهرت إجابة متناقضة في محادثتين مع الذكاء الاصطناعي حول نفس المعلومة. ما السبب؟',a:['عدم ثبات بعض الإجابات التوليدية وضرورة التحقق من المصادر','أن الجهاز أصبح يرى غرفتك'],c:0,e:'النماذج التوليدية قد تعطي صياغات أو تفاصيل مختلفة وتحتاج للتحقق.'}
+];
+
+const deepfakeCards=[
+  {from:'مقطع فيديو متداول • بلا مصدر رسمي',text:'فيديو يظهر مسؤولاً يعلن قراراً صادماً بصوت غير واضح وحركة شفاه غير متطابقة أحياناً.',a:['قد يكون تزييفاً عميقاً ويحتاج تحققاً','دليل قاطع 100% دون مراجعة'],c:0,e:'الفيديوهات المفبركة قد تستخدم التزييف العميق؛ تحقق من القنوات الرسمية.'},
+  {from:'صورة منشورة على حساب مجهول',text:'صورة لحدث غير عادي لا تظهر في أي موقع إخباري موثوق ولا يوجد لها تاريخ أو مكان واضح.',a:['احذر فقد تكون صورة مولّدة أو خارج سياقها','خبر مؤكد لمجرد وجود صورة'],c:0,e:'الصورة وحدها لا تثبت صحة القصة في زمن التوليد والمونتاج الرقمي.'},
+  {from:'رسالة صوتية تطلب مالاً أو بيانات بصوت يشبه قريباً',text:'اتصال أو رسالة صوتية تطلب تحويل أموال أو كلمة مرور بشكل عاجل.',a:['أتحقق عبر اتصال مباشر معروف أو أسأل أهلي ولا أستجيب للضغط','أرسل البيانات فوراً بسبب تشابه الصوت'],c:0,e:'تقليد الأصوات من مخاطر التكنولوجيا الحديثة؛ تأكد دائماً بطريقة مستقلة.'}
+];
+
+const aiTfQs=[
+  {q:'الذكاء الاصطناعي يفهم المشاعر الإنسانية تماماً مثل البشر.',a:['صح','خطأ'],c:1,e:'الذكاء الاصطناعي يعالج الأنماط والبيانات ولا يمتلك وعياً أو مشاعر بشرية.'},
+  {q:'التحقق من المعلومة قبل نشرها يقلل من انتشار المعلومات المضللة.',a:['صح','خطأ'],c:0,e:'التحقق خطوة أساسية في المواطنة الرقمية الواعية.'},
+  {q:'الرسائل المزيفة قد تستغل الفضول أو الخوف أو الاستعجال لخداعك.',a:['صح','خطأ'],c:0,e:'التلاعب بالمشاعر والسرعة من أبرز وسائل الخداع الرقمي.'},
+  {q:'يمكن مشاركة أرقام الهواتف والعناوين في أي محادثة ذكاء اصطناعي بأمان تام.',a:['صح','خطأ'],c:1,e:'تجنّب إدخال البيانات الشخصية أو السرية في الأدوات الذكية.'}
+];
+
+const aiPrivacyItems=[
+  {item:'كلمة مرور حسابك أو رقم بطاقة الهوية',a:['لا أكتبها أبداً في أداة ذكاء اصطناعي','أكتبها لتساعدني الأداة في تسجيل الدخول'],c:0,e:'كلمات المرور والوثائق الرسمية سرية ولا تُدخل في أدوات الذكاء الاصطناعي.'},
+  {item:'سؤال عام عن كيفية عمل الذكاء الاصطناعي',a:['آمن ومناسب للسؤال والتعلم','خطير ولا يجب سؤاله'],c:0,e:'الأسئلة التعليمية العامة آمنة ومفيدة.'},
+  {item:'عنوان المنزل واسم المدرسة ورقم الهاتف',a:['أحميها ولا أشاركها في الدردشات','أنشرها في أي محادثة'],c:0,e:'البيانات الشخصية الخاصة يجب أن تبقى محمية.'},
+  {item:'فكرة قصة أو مشروع علمي دون بيانات شخصية',a:['يمكن مناقشتها وتطويرها بأمان مع المراجعة','ممنوع التفكير فيها'],c:0,e:'مناقشة الأفكار العامة آمنة طالما لا تكشف معلوماتك الشخصية.'}
+];
+
+const balanceCards=[
+  {from:'موقف دراسي',text:'أمامك واجب بسيط وتستطيع حله، لكنك تريد أن يكتبه الذكاء الاصطناعي بالكامل لتوفر وقتك.',a:['أحاول أولاً وأستخدم الأداة للمساعدة والفهم فقط','أنسخ كل شيء دون أن أفهم ما مكتوب'],c:0,e:'الاعتماد الكلي يضعف مهاراتك؛ اجعل الأداة معيناً لا بديلاً.'},
+  {from:'موقف يومي مع الأجهزة',text:'مضت 3 ساعات وأنت تتنقل بين الفيديوهات والألعاب التقنية وتشعر بتشتت وضعف نوم.',a:['أغلق الجهاز وأرتاح وأهتم بدروسي ونومي ورياضتي','أستمر لساعات أخرى حتى منتصف الليل'],c:0,e:'التوازن التقني يحمي صحتك الذهنية والجسدية.'}
+];
+
+const ethicsCards=[
+  {from:'موقف في مسابقة أو مشروع',text:'استخدمت أداة ذكاء اصطناعي لتوليد فكرة أو كود أو صورة ضمن مشروعك.',a:['أفصح بوضوح عن استخدام الأداة وأراجع العمل وأتحمل مسؤوليته','أخفي ذلك وأدّعي أنه من دون أي أداة'],c:0,e:'الإفصاح عن أدوات الذكاء الاصطناعي وتوضيح دورك يعكسان النزاهة والوعي.'},
+  {from:'موقف مع أعمال الآخرين',text:'وجدت تصميماً أو نصاً لشخص آخر على الإنترنت.',a:['أحترم حقوق الملكية وأشير للمصدر أو أصمم عملي الخاص','أنسبه لنفسي دون إذن أو إشارة'],c:0,e:'احترام حقوق الملكية الفكرية أساس مهم في العمل التقني.'}
+];
+
+const techSituationCards=[
+  {from:'موقف على الإنترنت',text:'حساب مجهول يرسل لك رابطاً يقول إنه "أداة ذكاء اصطناعي مجانية خارقة" ويطلب تسجيل دخولك بحسابك الأساسي.',a:['أرفض وأتجاهل الرابط وأخبر شخصاً بالغاً أثق به','أسجل بحسابي الأساسي فوراً'],c:0,e:'الروابط المجهولة التي تطلب تسجيل الدخول قد تكون فخاً لسرقة الحسابات.'},
+  {from:'موقف أثناء اللعب أو الدردشة',text:'شخص يرسل لك صورة معدّلة أو مزيفة تسبب لك الإحراج أو الضغط.',a:['أوقف التواصل وأحفظ الأدلة إن لزم وأخبر أهلي أو مشرفاً موثوقاً','أستجيب لطلبه خوفاً'],c:0,e:'اطلب المساعدة فوراً من شخص بالغ تثق به ولا ترضخ للضغط.'}
+];
+
+let gameType='',gameIndex=0,gameSet=[],gameLocked=false;
+
+function resetGameArea(){
+  $('gameCardBox').innerHTML='';
+  $('gameChoices').innerHTML='';
+  $('gameFeedback').textContent='';
+  $('gameNext').hidden=true;
+  $('gameAgain').hidden=true;
+}
+
+function startGame(type){
+  gameType=type;
+  gameLocked=false;
+  resetGameArea();
+  tab('games');
+
+  const banks={
+    hallucination:hallucinationQs,
+    deepfake:deepfakeCards,
+    aitf:aiTfQs,
+    aiprivacy:aiPrivacyItems,
+    balance:balanceCards,
+    ethics:ethicsCards,
+    techsituations:techSituationCards
+  };
+  gameSet=shuffle([...banks[type]]);
+  gameIndex=0;
+  showGame();
+}
+
+function showGame(){
+  let q=gameSet[gameIndex];
+  gameLocked=false;
+  resetGameArea();
+
+  const titles={
+    hallucination:'🤖 1. ذكي ولا بيخرف؟',
+    deepfake:'🎭 2. حقيقي ولا تزييف عميق؟',
+    aitf:'⚡ 3. صح أم خطأ؟',
+    aiprivacy:'🔒 4. ماذا تكتب للأداة الذكية؟',
+    balance:'⚖️ 5. ميزان الاستخدام الذكي',
+    ethics:'🎨 6. حقوق الإبداع والإفصاح',
+    techsituations:'🚨 7. مواقف تقنية صعبة'
+  };
+
+  $('gameTitle').textContent=titles[gameType];
+  $('gameCount').textContent=`التحدي ${gameIndex+1} من ${gameSet.length}`;
+
+  if(q.from && q.text){
+    $('gamePrompt').textContent='افحص الموقف التالي واختر التصرف الأفضل:';
+    $('gameCardBox').innerHTML=`<div class="msg-card"><div class="msg-meta">${q.from}</div><div class="msg-body">${q.text}</div></div>`;
+  }else if(q.item){
+    $('gamePrompt').textContent='كيف تتعامل مع هذا العنصر عند استخدام الذكاء الاصطناعي؟';
+    $('gameCardBox').innerHTML=`<div class="msg-card"><div class="msg-meta">بطاقة وعي تقني</div><div class="msg-body">${q.item}</div></div>`;
+  }else{
+    $('gamePrompt').textContent=q.q;
+  }
+
+  q.a.forEach((choice,i)=>{
+    let b=document.createElement('button');
+    b.className='answer';
+    b.textContent=choice;
+    b.onclick=()=>answerGame(i);
+    $('gameChoices').appendChild(b);
+  });
+}
+
+function answerGame(i){
+  if(gameLocked)return;
+  gameLocked=true;
+  let q=gameSet[gameIndex];
+  let ok=i===q.c;
+  if(ok){
+    score+=10;correctTotal++;stats();
+    playTone('good');
+  }else{
+    playTone('bad');
+  }
+  $('gameFeedback').className='feedback '+(ok?'good':'bad');
+  $('gameFeedback').textContent=(ok?'✅ أحسنت! +10 نقاط — ':'❌ ليست الخيار الأفضل — ')+q.e;
+  [...$('gameChoices').children].forEach(b=>b.disabled=true);
+  if(gameIndex<gameSet.length-1){$('gameNext').hidden=false;}
+  else{$('gameAgain').hidden=false;}
+}
+
+$('gameNext').onclick=()=>{gameIndex++;showGame();};
+$('gameAgain').onclick=()=>startGame(gameType);
+$('startHallucination').onclick=()=>startGame('hallucination');
+$('startDeepfake').onclick=()=>startGame('deepfake');
+$('startAiTf').onclick=()=>startGame('aitf');
+$('startAiPrivacy').onclick=()=>startGame('aiprivacy');
+$('startBalance').onclick=()=>startGame('balance');
+$('startEthics').onclick=()=>startGame('ethics');
+$('startTechSituations').onclick=()=>startGame('techsituations');
+
+document.querySelectorAll('#checkItems input').forEach(c=>c.onchange=()=>{
+  playTone('good');
+  let n=document.querySelectorAll('#checkItems input:checked').length;
+  $('checkResult').textContent=`أنجزت ${n} من 6 عادات.`;
+  $('checkAdvice').textContent=n===6?'ممتاز! أنت تستخدم التكنولوجيا والذكاء الاصطناعي بوعي ومسؤولية.':n>=3?'خطوات جيدة! واصل تطبيق باقي العادات التقنية الآمنة.':'ابدأ بالتحقق من المعلومات وحماية بياناتك وعدم الاعتماد الأعمى.';
+});
+
+stats();
+</script>
+</body>
+</html>
